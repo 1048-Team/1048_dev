@@ -100,11 +100,18 @@ focus_tree = {
 		icon = GFX_goal_support_democracy
 		prerequisite = { focus = griffon_political_effort }
 		available = {
-			hidden_trigger = { is_feudal_vassal = yes }
+			hidden_trigger = {
+				OR = {
+					is_feudal_vassal = yes
+					AND = {
+						is_ai = yes
+						original_tag = GRI
+					}
+				}
+			}
 			NOT = {
 				has_country_flag = have_regular_puppets
 				original_tag = WAT
-				original_tag = GRI
 				#original_tag = BAK
 			}
 		}
