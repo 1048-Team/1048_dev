@@ -5472,6 +5472,47 @@ BRF_formables_category = {
 	}
 }
 BAK_formables_category = {
+	BAK_inevitable_liberty = {
+		available = {
+			date > 1049.6.1
+		}
+		fire_only_once = yes
+		days_remove = 35
+		war_with_on_remove = FBK
+		remove_effect = {
+			log = "[GetDateText]: [Root.GetName]: decision remove BAK_inevitable_liberty"
+			if = {
+				limit = {
+					is_ai = yes
+				}
+				add_offsite_building = {
+					type = industrial_complex
+					level = 2
+				}
+				add_offsite_building = {
+					type = arms_factory
+					level = 2
+				}
+				declare_war_on = {
+					target = FBK
+					type = annex_everything
+				}
+			}
+			else = {
+				create_wargoal = {
+					target = FBK
+					type = annex_everything
+				}
+			}
+		}
+		ai_will_do = {
+			factor = 10
+			modifier = {
+				date < 1050.3.31
+				factor = 0
+			}
+		}
+	}
 	BAK_secure_frontlines = {
 		available = {
 			FBK = { all_original_cores_owned_by_ROOT = yes }
