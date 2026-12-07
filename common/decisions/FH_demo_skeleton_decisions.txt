@@ -2907,6 +2907,12 @@ FH_demo_equus_heartland_skeleton_category = {
                     state = 3
                     remember_old_capital = no
                 }
+                every_state = {
+                    limit = {
+                        is_in_array = { EQS.original_cores = THIS }
+                    }
+                    add_core_of = ROOT
+                }
                 news_event = {
                     id = fhequusnews.10
                     hours = 6
@@ -2922,7 +2928,7 @@ FH_demo_equus_heartland_skeleton_category = {
             has_cosmetic_tag = WHY_SOL_G5
         }
         fire_only_once = yes
-        days_remove = 140
+        days_remove = 1
         war_with_on_remove = STG
         war_with_on_remove = CRY
         war_with_on_remove = CHN
@@ -2935,7 +2941,7 @@ FH_demo_equus_heartland_skeleton_category = {
             log = "[GetDateText]: [ROOT.GetName]: decision remove WHY_a_continent_under_fire"
             every_other_country = {
                 limit = {
-                    is_on_continent = europe
+                    capital_scope = { is_on_continent = europe }
                     exists = yes
                     NOT = { is_subject_of = ROOT }
                 }
@@ -2949,14 +2955,14 @@ FH_demo_equus_heartland_skeleton_category = {
             if = {
                 limit = {
                     any_other_country = {
-                        is_on_continent = europe
+                        capital_scope = { is_on_continent = europe }
                         is_subject_of = ROOT
                         is_ai = yes
                     }
                 }
                 every_other_country = {
                     limit = {
-                        is_on_continent = europe
+                        capital_scope = { is_on_continent = europe }
                         is_subject_of = ROOT
                         is_ai = yes
                     }
@@ -3060,6 +3066,7 @@ FH_demo_equus_heartland_skeleton_category = {
                 }
             }
         }
+        fire_only_once = yes
         complete_effect = {
             log = "[GetDateText]: [ROOT.GetName]: decision WHY_harmonys_gasp"
             every_owned_state = {
@@ -3067,6 +3074,128 @@ FH_demo_equus_heartland_skeleton_category = {
                     OR = {
                         is_in_array = { CER.original_cores = THIS }
                         is_in_array = { CLD.original_cores = THIS }
+                    }
+                }
+                add_core_of = ROOT
+            }
+        }
+        ai_will_do = {
+            factor = 15
+        }
+    }
+    WHY_burn_jungles = {
+        available = {
+            BAL = { all_original_cores_owned_by_ROOT_or_subject = yes }
+        }
+        visible = {
+            tag = WHY
+            has_country_leader = { character = WHY_Opaline_Arcana ruling_only = yes }
+            has_cosmetic_tag = WHY_SOL_G5
+        }
+        highlight_states = {
+            highlight_states_trigger = {
+                is_in_array = { BAL.original_cores = THIS }
+            }
+        }
+        fire_only_once = yes
+        complete_effect = {
+            log = "[GetDateText]: [ROOT.GetName]: decision WHY_burn_jungles"
+            every_owned_state = {
+                limit = {
+                    is_in_array = { BAL.original_cores = THIS }
+                }
+                add_core_of = ROOT
+            }
+        }
+        ai_will_do = {
+            factor = 15
+        }
+    }
+    WHY_melt_the_north = {
+        available = {
+            CRY = { all_original_cores_owned_by_ROOT_or_subject = yes }
+            CWR = { all_original_cores_owned_by_ROOT_or_subject = yes }
+            AWR = { all_original_cores_owned_by_ROOT_or_subject = yes }
+            STG = { all_original_cores_owned_by_ROOT_or_subject = yes }
+        }
+        visible = {
+            tag = WHY
+            has_country_leader = { character = WHY_Opaline_Arcana ruling_only = yes }
+            has_cosmetic_tag = WHY_SOL_G5
+        }
+        highlight_states = {
+            highlight_states_trigger = {
+                OR = {
+                    is_in_array = { CRY.original_cores = THIS }
+                    is_in_array = { AWR.original_cores = THIS }
+                    is_in_array = { CWR.original_cores = THIS }
+                    is_in_array = { STG.original_cores = THIS }
+                }
+            }
+        }
+        fire_only_once = yes
+        complete_effect = {
+            log = "[GetDateText]: [ROOT.GetName]: decision WHY_melt_the_north"
+            every_owned_state = {
+                limit = {
+                    OR = {
+                        is_in_array = { CRY.original_cores = THIS }
+                        is_in_array = { AWR.original_cores = THIS }
+                        is_in_array = { CWR.original_cores = THIS }
+                        is_in_array = { STG.original_cores = THIS }
+                    }
+                }
+                add_core_of = ROOT
+            }
+        }
+        ai_will_do = {
+            factor = 15
+        }
+    }
+    WHY_purify_the_bugs = {
+        available = {
+            CCA = { all_original_cores_owned_by_ROOT_or_subject = yes }
+            NCA = { all_original_cores_owned_by_ROOT_or_subject = yes }
+            SCS = { all_original_cores_owned_by_ROOT_or_subject = yes }
+            owns_state = 1216
+        }
+        visible = {
+            tag = WHY
+            has_country_leader = { character = WHY_Opaline_Arcana ruling_only = yes }
+            has_cosmetic_tag = WHY_SOL_G5
+        }
+        highlight_states = {
+            highlight_states_trigger = {
+                OR = {
+                    is_in_array = { CCA.original_cores = THIS }
+                    is_in_array = { NCA.original_cores = THIS }
+                    is_in_array = { SCS.original_cores = THIS }
+                    state = 173
+                    state = 175
+                    state = 138
+                    state = 137
+                    state = 136
+                    state = 172
+                    state = 1216
+                }
+            }
+        }
+        fire_only_once = yes
+        complete_effect = {
+            log = "[GetDateText]: [ROOT.GetName]: decision WHY_purify_the_bugs"
+            every_owned_state = {
+                limit = {
+                    OR = {
+                        is_in_array = { CCA.original_cores = THIS }
+                        is_in_array = { NCA.original_cores = THIS }
+                        is_in_array = { SCS.original_cores = THIS }
+                        state = 173
+                        state = 175
+                        state = 138
+                        state = 137
+                        state = 136
+                        state = 172
+                        state = 1216
                     }
                 }
                 add_core_of = ROOT
