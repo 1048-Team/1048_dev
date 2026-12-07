@@ -3480,6 +3480,49 @@ FH_demo_equus_heartland_skeleton_category = {
             }
         }
     }
+    CER_invite_old_friends = {
+        available = {
+            CRY = {
+                exists = yes
+                has_government = democratic
+                is_subject = no
+            }
+        }
+        visible = {
+            tag = CER
+            has_cosmetic_tag = EQS_NEW
+        }
+        fire_only_once = yes
+        complete_effect = {
+            log = "[GetDateText]: [ROOT.GetName]: decision CER_invite_old_friends"
+            CRY = { country_event = equestria_activity.24 }
+        }
+        ai_will_do = {
+            factor = 10
+        }
+    }
+    CER_return_of_a_princess = {
+        available = {
+            CRY = {
+                is_in_faction_with = ROOT
+            }
+        }
+        visible = {
+            tag = CER
+            CRY = {
+                is_in_faction_with = ROOT
+                has_government = democratic
+            }
+        }
+        fire_only_once = yes
+        complete_effect = {
+            log = "[GetDateText]: [ROOT.GetName]: decision CER_return_of_a_princess"
+            CRY = { country_event = equestria_activity.26 }
+        }
+        ai_will_do = {
+            factor = 10
+        }
+    }
     CER_reclaim_harmonys_birthright = {
         visible = {
             tag = CER
@@ -3488,6 +3531,33 @@ FH_demo_equus_heartland_skeleton_category = {
         }
         fire_only_once = yes
         days_remove = 21
+        complete_effect = {
+            effect_tooltip = {
+                create_faction_from_template = faction_template_all_ponies_front
+            }
+            hidden_effect = {
+                every_faction_member = {
+                    limit = {
+                        NOT = {
+                            OR = {
+                                tag = ROOT
+                                is_subject_of = ROOT
+                            }
+                        }
+                    }
+                    set_country_flag = CER_keep_in_faction
+                }
+                dismantle_faction = yes
+                create_faction_from_template = faction_template_all_ponies_front
+                every_other_country = {
+                    limit = {
+                        has_country_flag = CER_keep_in_faction
+                    }
+                    ROOT = { add_to_faction = PREV }
+                    clr_country_flag = CER_keep_in_faction
+                }
+            }
+        }
         remove_effect = {
             log = "[GetDateText]: [ROOT.GetName]: decision remove CER_reclaim_harmonys_birthright"
             every_other_country = {

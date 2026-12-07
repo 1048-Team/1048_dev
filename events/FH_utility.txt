@@ -588,6 +588,125 @@ country_event = { #CER creates a united heartlands
 	}
 }
 
+country_event = { #CER inquires of CRY if they would like to rejoin the UPA which they've created; CRY can think it's cool or cringe
+	id = equestria_activity.24
+	title = equestria_activity.24.t
+	desc = equestria_activity.24.d
+	immediate = {log = "[GetDateText]: [Root.GetName] event equestria_activity.24"}
+
+	is_triggered_only = yes
+
+	option = { #We'll happily rejoin our friends!
+		name = equestria_activity.24.a
+		set_country_flag = CRY_accepted_UPA
+	}
+
+	option = { #We won't cavort with usurpers.
+		name = equestria_activity.24.b
+		ai_chance = {
+			factor = 1
+			modifier = {
+				factor = 0
+				is_historical_focus_on = yes
+			}
+		}
+		set_country_flag = CRY_rejected_UPA
+	}
+
+	after = {
+		FROM = {
+			country_event = {
+				id = equestria_activity.25
+				days = 1
+				random_days = 3
+			}
+		}
+	}
+}
+
+country_event = { #CER gets CRY's response
+	id = equestria_activity.25
+	title = equestria_activity.25.t
+	desc = {
+		trigger = {
+			FROM = { has_country_flag = CRY_accepted_UPA
+		}
+		text = equestria_activity.25.d_a
+	}
+	desc = {
+		trigger = {
+			FROM = { has_country_flag = CRY_rejected_UPA }
+		}
+		text = equestria_activity.25.d_b
+	}
+	immediate = {log = "[GetDateText]: [Root.GetName] event equestria_activity.25"}
+
+	is_triggered_only = yes
+
+	option = { #Friends!
+		name = equestria_activity.25.a
+		trigger = {
+			FROM = { has_country_flag = CRY_accepted_UPA }
+		}
+		add_to_faction = FROM
+	}
+
+	option = { #Oh...
+		name = equestria_activity.25.b
+		trigger = {
+			FROM = { has_country_flag = CRY_rejected_UPA }
+		}
+		custom_effect_tooltip = CER_but_why_tt
+	}
+}
+
+country_event = { #CER asks for one of the Princesses to return and lead Equestria, and CRY can choose who that is, or reject it altogether
+	id = equestria_activity.26
+	title = equestria_activity.26.t
+	desc = equestria_activity.26.d
+	immediate = {log = "[GetDateText]: [Root.GetName] event equestria_activity.26"}
+
+	is_triggered_only = yes
+
+	option = { #Twilight
+		name = equestria_activity.26.a
+		trigger = {
+			NOT = { has_country_leader = { character = CRY_twilight_sparkle ruling_only = yes } }
+		}
+		set_country_flag = CER_chose_twilight
+	}
+
+	option = { #Luna
+		name = equestria_activity.26.b
+		trigger = {
+			NOT = { has_country_leader = { character = CRY_luna ruling_only = yes } }
+		}
+		set_country_flag = CER_chose_luna
+	}
+
+	option = { #Diamond Tiara is leading well enough.
+		name = equestria_activity.26.c
+		ai_chance = {
+			factor = 1
+			modifier = {
+				factor = 0
+				is_historical_focus_on = yes
+			}
+		}
+		set_country_flag = CER_chose_neither
+	}
+
+	after = {
+		FROM = {
+			country_event = {
+				id = equestria_activity.30
+				days = 1
+				random_days = 3
+			}
+		}
+	}
+}
+
 country_event = { #AWR is couped by unhappy peasants
 	id = equestria_activity.27
 	immediate = {log = "[GetDateText]: [Root.GetName] event equestria_activity.27"}
@@ -664,6 +783,80 @@ country_event = { #STG can choose to retaliate or ignore AWR
 			target = FROM
 			type = puppet_wargoal_focus
 		}
+	}
+}
+
+country_event = { #CER receives word on which Princess will lead them, if at all, and are affected accordingly
+	id = equestria_activity.30
+	title = equestria_activity.30.t
+	desc = {
+		trigger = {
+			FROM = {
+				OR = {
+					has_country_flag = CER_chose_luna
+					has_country_flag = CER_chose_twilight
+				}
+			}
+		}
+		text = equestria_activity.30.d_a #Use getCRYLeavingPrincess in loc to get the returning Princess's name
+	}
+	desc = {
+		trigger = {
+			FROM = {
+				has_country_flag = CER_chose_neither
+			}
+		}
+		text = equestria_activity.30.d_b
+	}
+	immediate = {log = "[GetDateText]: [Root.GetName] event equestria_activity.30"}
+
+	is_triggered_only = yes
+
+	option = { #Huzzah! The Princess has returned!
+		name = equestria_activity.30.a
+		trigger = {
+			FROM = {
+				OR = {
+					has_country_flag = CER_chose_luna
+					has_country_flag = CER_chose_twilight
+				}
+			}
+		}
+		FROM = {
+			if = {
+				limit = {
+					has_country_flag = CER_chose_luna
+				}
+				CRY_luna = { set_nationality = ROOT }
+				hidden_effect = {
+					ROOT = {
+						CRY_luna = {
+							promote_character = yes
+						}
+					}
+				}
+			}
+			else = {
+				CRY_twilight_sparkle = { set_nationality = ROOT }
+				hidden_effect = {
+					ROOT = {
+						CRY_twilight_sparkle = {
+							promote_character = yes
+						}
+					}
+				}
+			}
+		}
+	}
+
+	option = { #Oh, well, thanks for the trust.
+		name = equestria_activity.30.b
+		trigger = {
+			FROM = { has_country_flag = CER_chose_neither }
+		}
+		add_political_power = 75
+		add_stability = 0.05
+		add_war_support = 0.05
 	}
 }
 
