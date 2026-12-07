@@ -2884,6 +2884,110 @@ FH_demo_equus_heartland_skeleton_category = {
             factor = 10
         }
     }
+    WHY_the_new_empress = {
+        available = {
+            owns_state = 3
+        }
+        visible = {
+            tag = WHY
+            has_country_leader = { character = WHY_Opaline_Arcana ruling_only = yes }
+            owns_state = 3
+        }
+        fire_only_once = yes
+        complete_effect = {
+            log = "[GetDateText]: [ROOT.GetName]: decision WHY_the_new_empress"
+            custom_effect_tooltip = WHY_G5_success_tt
+            swap_ruler_traits = {
+                remove = unchecked_ambition
+                add = alicorn_ascendant
+            }
+            set_cosmetic_tag = WHY_SOL_G5
+            hidden_effect = {
+                set_capital = {
+                    state = 3
+                    remember_old_capital = no
+                }
+                news_event = {
+                    id = fhequusnews.10
+                    hours = 6
+                }
+            }
+        }
+    }
+    WHY_a_continent_under_fire = {
+        visible = {
+            tag = WHY
+            has_country_leader = { character = WHY_Opaline_Arcana ruling_only = yes }
+            is_subject = no
+            has_cosmetic_tag = WHY_SOL_G5
+        }
+        fire_only_once = yes
+        days_remove = 140
+        war_with_on_remove = STG
+        war_with_on_remove = CRY
+        war_with_on_remove = CHN
+        war_with_on_remove = BAL
+        war_with_on_remove = NID
+        war_with_on_remove = EEE
+        war_with_on_remove = STB
+        war_with_on_remove = MTS
+        remove_effect = {
+            log = "[GetDateText]: [ROOT.GetName]: decision remove WHY_a_continent_under_fire"
+            every_other_country = {
+                limit = {
+                    is_on_continent = europe
+                    exists = yes
+                    NOT = { is_subject_of = ROOT }
+                }
+                ROOT = {
+                    create_wargoal = {
+                        target = PREV
+                        type = annex_everything
+                    }
+                }
+            }
+            if = {
+                limit = {
+                    any_other_country = {
+                        is_on_continent = europe
+                        is_subject_of = ROOT
+                        is_ai = yes
+                    }
+                }
+                every_other_country = {
+                    limit = {
+                        is_on_continent = europe
+                        is_subject_of = ROOT
+                        is_ai = yes
+                    }
+                    ROOT = {
+                        annex_country = {
+                            target = PREV
+                            transfer_troops = yes
+                        }
+                    }
+                    every_state = {
+                        limit = {
+                            is_core_of = PREV
+                        }
+                        add_core_of = ROOT
+                    }
+                }
+            }
+        }
+
+        ai_will_do = {
+            factor = 100
+            modifier = {
+                has_war = yes
+                factor = 0
+            }
+            modifier = {
+                date < 1057.1.1
+                factor = 0
+            }
+        }
+    }
     WHY_government_expansion = {
         available = {
             NER = { all_original_cores_owned_by_ROOT_or_subject = yes }
