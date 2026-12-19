@@ -1,34 +1,43 @@
 on_actions = {
-	#on_monthly_EQS = {
-	#	effect = {
-	#		log = "[GetDateText]: [ROOT.GetName] on_monthly_EQS FH"
-	#		if = {
-	#			limit = {
-	#				NOT = { has_country_flag = equestria_returned }
-	#			}
-	#			IF = {
-	#				limit = {
-	#					check_variable = {
-	#						var = SOL_imperial_authority_pool
-	#						value = 85
-	#						compare = greater_than_or_equals
-	#					}
-	#				}
-	#				SOL_high_authority_derived_stats = yes
-	#			}
-	#			IF = {
-	#				limit = {
-	#					check_variable = {
-	#						var = SOL_imperial_authority_pool
-	#						value = 15
-	#						compare = less_than_or_equals
-	#					}
-	#				}
-	#				SOL_low_authority_derived_stats = yes
-	#			}
-	#		}
-	#	}
-	#}
+	on_monthly_EQS = {
+		effect = {
+			log = "[GetDateText]: [ROOT.GetName] on_monthly_EQS FH"
+			if = {
+				limit = {
+					has_global_flag = FH_demo_chrismas
+					NOT = { has_country_flag = SOL_triggered_chrismas }
+					date > 1048.10.31
+				}
+				set_country_flag = SOL_triggered_chrismas
+				country_event = solar_chrismas.1
+			}
+			#if = {
+			#	limit = {
+			#		NOT = { has_country_flag = equestria_returned }
+			#	}
+			#	IF = {
+			#		limit = {
+			#			check_variable = {
+			#				var = SOL_imperial_authority_pool
+			#				value = 85
+			#				compare = greater_than_or_equals
+			#			}
+			#		}
+			#		SOL_high_authority_derived_stats = yes
+			#	}
+			#	IF = {
+			#		limit = {
+			#			check_variable = {
+			#				var = SOL_imperial_authority_pool
+			#				value = 15
+			#				compare = less_than_or_equals
+			#			}
+			#		}
+			#		SOL_low_authority_derived_stats = yes
+			#	}
+			#}
+		}
+	}
 	#on_monthly_SLW = {
 	#	effect = {
 	#		log = "[GetDateText]: [ROOT.GetName] on_monthly_SLW"
